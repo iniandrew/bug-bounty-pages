@@ -1,0 +1,121 @@
+---
+import Header from '../components/Header.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles');
+
+// Count by section
+const sectionCounts: Record<string, number> = {};
+articles.forEach(a => {
+  sectionCounts[a.data.section] = (sectionCounts[a.data.section] || 0) + 1;
+});
+
+const categories = [
+  {
+    href: '/methodologies',
+    icon: '📚',
+    title: 'Methodologies',
+    description: 'Step-by-step penetration testing guides for web vulnerabilities, API security, and exploitation techniques.',
+    count: sectionCounts['methodologies'] || 0,
+  },
+  {
+    href: '/resources',
+    icon: '📦',
+    title: 'Resources',
+    description: 'Quick-reference cheatsheets, report templates, wordlists, and payload collections.',
+    count: sectionCounts['resources'] || 0,
+  },
+  {
+    href: '/tools',
+    icon: '🛠️',
+    title: 'Tools',
+    description: 'Automation scripts, exploitation utilities, reconnaissance tools, and helper utilities.',
+    count: sectionCounts['tools'] || 0,
+  },
+  {
+    href: '/write-ups',
+    icon: '✍️',
+    title: 'Write-ups',
+    description: 'Real-world bug bounty reports and vulnerability case studies with detailed analysis.',
+    count: sectionCounts['write-ups'] || 0,
+  },
+  {
+    href: '/course',
+    icon: '🎓',
+    title: 'Course',
+    description: 'Structured learning path from beginner to advanced bug bounty hunting.',
+    count: sectionCounts['course'] || 0,
+  },
+  {
+    href: '/profiles',
+    icon: '👤',
+    title: 'Profiles',
+    description: 'Bug bounty platform profiles, guidelines, and submission tips.',
+    count: sectionCounts['profiles'] || 0,
+  },
+];
+
+const totalArticles = articles.length;
+---
+
+<Header title="Home" description="Bug Bounty Knowledge Base - Comprehensive security research resources">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-accent-400/5 to-transparent pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="text-5xl mb-6">🛡️</div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-4 tracking-tight">
+          Bug Bounty<br />
+          <span class="text-accent-400">Knowledge Base</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-400 mb-8 leading-relaxed">
+          A comprehensive, battle-tested collection of methodologies, cheatsheets, tools, and write-ups
+          for security researchers and bug bounty hunters.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-sm text-slate-500">
+          <span class="bg-dark-800 px-3 py-1.5 rounded-full border border-dark-700">
+            📄 {totalArticles} articles
+          </span>
+          <span class="bg-dark-800 px-3 py-1.5 rounded-full border border-dark-700">
+            📚 {sectionCounts['methodologies'] || 0} methodologies
+          </span>
+          <span class="bg-dark-800 px-3 py-1.5 rounded-full border border-dark-700">
+            📋 {sectionCounts['resources'] || 0} resources
+          </span>
+          <span class="bg-dark-800 px-3 py-1.5 rounded-full border border-dark-700">
+            🛠️ {sectionCounts['tools'] || 0} tools
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {categories.map(cat => (
+        <CategoryCard {...cat} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="bg-dark-800 border border-dark-700 rounded-xl p-6 text-center">
+      <p class="text-sm text-slate-400">
+        ⚠️ <strong class="text-slate-300">For authorized testing only.</strong>
+        All techniques documented here must be used exclusively on systems you own or have explicit written permission to test.
+        Unauthorized access is <strong class="text-slate-300">illegal</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Attribution -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+    <div class="text-center text-sm text-slate-600">
+      Content sourced from <a href="https://github.com/aw-junaid/bug-bounty" target="_blank" rel="noopener" class="text-accent-400 hover:text-accent-500 transition-colors">aw-junaid/bug-bounty</a> on GitHub
+    </div>
+  </section>
+</Header>

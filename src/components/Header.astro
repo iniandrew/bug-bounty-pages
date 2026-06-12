@@ -1,0 +1,131 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+import '../styles/global.css';
+
+const { title, description = 'A comprehensive knowledge base for bug bounty hunters and security researchers' } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const sections = [
+  { href: '/methodologies', label: 'Methodologies', icon: '📚' },
+  { href: '/resources', label: 'Resources', icon: '📦' },
+  { href: '/tools', label: 'Tools', icon: '🛠️' },
+  { href: '/write-ups', label: 'Write-ups', icon: '✍️' },
+  { href: '/course', label: 'Course', icon: '🎓' },
+  { href: '/profiles', label: 'Profiles', icon: '👤' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <title>{title} | Bug Bounty KB</title>
+</head>
+<body class="min-h-screen bg-dark-900 text-slate-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="/" class="flex items-center gap-2 group">
+          <span class="text-2xl">🛡️</span>
+          <span class="text-lg font-bold text-white group-hover:text-accent-400 transition-colors hidden sm:block">
+            Bug Bounty KB
+          </span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-1">
+          {sections.map(s => (
+            <a
+              href={s.href}
+              class:list={[
+                'px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                currentPath.startsWith(s.href)
+                  ? 'bg-accent-400/10 text-accent-400'
+                  : 'text-slate-400 hover:text-white hover:bg-dark-800'
+              ]}
+            >
+              <span class="mr-1">{s.icon}</span>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-dark-800"
+          aria-label="Toggle menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-dark-700">
+      <nav class="px-4 py-3 space-y-1">
+        {sections.map(s => (
+          <a
+            href={s.href}
+            class:list={[
+              'block px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+              currentPath.startsWith(s.href)
+                ? 'bg-accent-400/10 text-accent-400'
+                : 'text-slate-400 hover:text-white hover:bg-dark-800'
+            ]}
+          >
+            <span class="mr-2">{s.icon}</span>
+            {s.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <slot />
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-dark-700 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-sm text-slate-500">
+          <span>🛡️</span>
+          <span>Bug Bounty Knowledge Base</span>
+        </div>
+        <div class="flex items-center gap-4 text-sm text-slate-500">
+          <a href="https://github.com/aw-junaid/bug-bounty" target="_blank" rel="noopener" class="hover:text-accent-400 transition-colors">
+            Source Repo ↗
+          </a>
+          <span>•</span>
+          <span>For authorized testing only</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn?.addEventListener('click', () => {
+      menu?.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

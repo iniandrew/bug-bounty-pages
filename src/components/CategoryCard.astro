@@ -1,0 +1,31 @@
+---
+interface Props {
+  href: string;
+  icon: string;
+  title: string;
+  description: string;
+  count?: number;
+}
+
+const { href, icon, title, description, count } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group block bg-dark-800 hover:bg-dark-700 border border-dark-700 hover:border-accent-400/30 rounded-xl p-6 transition-all duration-200 hover:shadow-lg hover:shadow-accent-400/5"
+>
+  <div class="flex items-start justify-between mb-3">
+    <span class="text-3xl">{icon}</span>
+    {count !== undefined && (
+      <span class="bg-accent-400/10 text-accent-400 text-xs font-semibold px-2.5 py-1 rounded-full">
+        {count}
+      </span>
+    )}
+  </div>
+  <h3 class="text-lg font-semibold text-white group-hover:text-accent-400 transition-colors mb-2">
+    {title}
+  </h3>
+  <p class="text-sm text-slate-400 leading-relaxed">
+    {description}
+  </p>
+</a>

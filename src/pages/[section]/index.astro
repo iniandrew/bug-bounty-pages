@@ -1,0 +1,138 @@
+---
+import Header from '../../components/Header.astro';
+import CategoryCard from '../../components/CategoryCard.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  const sections = [...new Set(articles.map(a => a.data.section))];
+  return sections.map(section => ({ params: { section } }));
+}
+
+const { section } = Astro.params;
+if (!section) return Astro.redirect('/404');
+
+const allArticles = await getCollection('articles');
+const sectionArticles = allArticles.filter(a => a.data.section === section);
+
+if (sectionArticles.length === 0) return Astro.redirect('/404');
+
+// Group by subsection
+const subsections: Record<string, typeof sectionArticles> = {};
+sectionArticles.forEach(a => {
+  const sub = a.data.subsection || '_root';
+  if (!subsections[sub]) subsections[sub] = [];
+  subsections[sub].push(a);
+});
+
+const subsectionNames: Record<string, string> = {
+  '_root': 'General',
+  'web penetration': 'Web Penetration Testing',
+  'web technologies': 'Web Technologies & Infrastructure',
+  'cheatsheets': 'Cheatsheets',
+  'templates': 'Templates',
+  'wordlists': 'Wordlists',
+  'vulnerabilties': 'Vulnerabilities',
+  'vulnerable apps': 'Vulnerable Apps',
+  'automation': 'Automation',
+  'exploitation': 'Exploitation',
+  'reconnaissance': 'Reconnaissance',
+  'utilities': 'Utilities',
+  'personal-script': 'Personal Scripts',
+  'bugcrowd': 'Bugcrowd',
+  'hackerone': 'HackerOne',
+  'module-1': 'Module 1',
+  '2026': '2026',
+};
+
+const sectionMeta: Record<string, { icon: string; title: string; description: string }> = {
+  'methodologies': { icon: '📚', title: 'Methodologies', description: 'Step-by-step penetration testing guides covering every major vulnerability class and exploitation strategy.' },
+  'resources': { icon: '📦', title: 'Resources', description: 'Quick-reference cheatsheets, templates, wordlists, and payload collections to accelerate your testing.' },
+  'tools': { icon: '🛠️', title: 'Tools', description: 'Automation scripts, exploitation utilities, and reconnaissance tools built for bug bounty workflows.' },
+  'write-ups': { icon: '✍️', title: 'Write-ups', description: 'Real-world bug bounty reports and vulnerability case studies.' },
+  'course': { icon: '🎓', title: 'Course', description: 'Structured learning path from beginner to advanced bug bounty hunting.' },
+  'profiles': { icon: '👤', title: 'Profiles', description: 'Bug bounty platform profiles and guidelines.' },
+};
+
+const meta = sectionMeta[section] || { icon: '📄', title: section, description: '' };
+
+// Build subsection groups with slugs
+const subsectionGroups = Object.entries(subsections).map(([sub, arts]) => ({
+  name: subsectionNames[sub] || sub,
+  slug: sub === '_root' ? null : sub.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  articles: arts.sort((a, b) => a.data.title.localeCompare(b.data.title)),
+  count: arts.length,
+}));
+---
+
+<Header title={meta.title} description={meta.description}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Section Header -->
+    <div class="mb-8">
+      <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+        <a href="/" class="hover:text-accent-400 transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-slate-300">{meta.title}</span>
+      </nav>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="text-3xl">{meta.icon}</span>
+        <h1 class="text-3xl font-bold text-white">{meta.title}</h1>
+        <span class="bg-accent-400/10 text-accent-400 text-sm font-semibold px-3 py-1 rounded-full">
+          {sectionArticles.length}
+        </span>
+      </div>
+      <p class="text-slate-400">{meta.description}</p>
+    </div>
+
+    <!-- If subsections exist, show them as sub-category cards -->
+    {subsectionGroups.length > 1 && subsectionGroups.every(g => g.slug) ? (
+      <div class="mb-8">
+        <h2 class="text-lg font-semibold text-white mb-4">Categories</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {subsectionGroups.map(group => (
+            <a
+              href={`#${group.slug}`}
+              class="block bg-dark-800 hover:bg-dark-700 border border-dark-700 hover:border-accent-400/20 rounded-lg p-4 transition-all"
+            >
+              <div class="flex items-center justify-between">
+                <h3 class="font-medium text-white">{group.name}</h3>
+                <span class="text-xs text-slate-500">{group.count} articles</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : null}
+
+    <!-- Article Lists by Subsection -->
+    {subsectionGroups.map(group => (
+      <section id={group.slug || undefined} class="mb-10">
+        {subsectionGroups.length > 1 && (
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-semibold text-white">{group.name}</h2>
+            <span class="text-sm text-slate-500">{group.count} articles</span>
+          </div>
+        )}
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {group.articles.map(article => {
+            const subSlug = article.data.subsection
+              ? article.data.subsection.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+              : '';
+            const href = subSlug
+              ? `/${section}/${subSlug}/${article.data.slug}`
+              : `/${section}/${article.data.slug}`;
+            return (
+              <ArticleCard
+                href={href}
+                title={article.data.title}
+                description={article.data.description}
+                readingTime={article.data.readingTime}
+              />
+            );
+          })}
+        </div>
+      </section>
+    ))}
+  </div>
+</Header>

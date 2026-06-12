@@ -1,0 +1,25 @@
+---
+import Header from '../../components/Header.astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map(article => ({
+    params: {
+      section: article.data.section,
+      slug: article.data.slug,
+    },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+---
+
+<Header title={article.data.title} description={article.data.description}>
+  <ArticleLayout frontmatter={article.data} headings={headings}>
+    <Content />
+  </ArticleLayout>
+</Header>

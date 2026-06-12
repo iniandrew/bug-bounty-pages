@@ -1,0 +1,97 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "🛡️" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: 🛡️
+      - button "Toggle menu" [ref=e7] [cursor=pointer]:
+        - img [ref=e8]
+  - main [ref=e10]:
+    - generic [ref=e13]:
+      - generic [ref=e14]: 🛡️
+      - heading "Bug Bounty Knowledge Base" [level=1] [ref=e15]:
+        - text: Bug Bounty
+        - text: Knowledge Base
+      - paragraph [ref=e16]: A comprehensive, battle-tested collection of methodologies, cheatsheets, tools, and write-ups for security researchers and bug bounty hunters.
+      - generic [ref=e17]:
+        - generic [ref=e18]: 📄 212 articles
+        - generic [ref=e19]: 📚 68 methodologies
+        - generic [ref=e20]: 📋 119 resources
+        - generic [ref=e21]: 🛠️ 4 tools
+    - generic [ref=e23]:
+      - link "📚 68 Methodologies Step-by-step penetration testing guides for web vulnerabilities, API security, and exploitation techniques." [ref=e24] [cursor=pointer]:
+        - /url: /methodologies
+        - generic [ref=e25]:
+          - generic [ref=e26]: 📚
+          - generic [ref=e27]: "68"
+        - heading "Methodologies" [level=3] [ref=e28]
+        - paragraph [ref=e29]: Step-by-step penetration testing guides for web vulnerabilities, API security, and exploitation techniques.
+      - link "📦 119 Resources Quick-reference cheatsheets, report templates, wordlists, and payload collections." [ref=e30] [cursor=pointer]:
+        - /url: /resources
+        - generic [ref=e31]:
+          - generic [ref=e32]: 📦
+          - generic [ref=e33]: "119"
+        - heading "Resources" [level=3] [ref=e34]
+        - paragraph [ref=e35]: Quick-reference cheatsheets, report templates, wordlists, and payload collections.
+      - link "🛠️ 4 Tools Automation scripts, exploitation utilities, reconnaissance tools, and helper utilities." [ref=e36] [cursor=pointer]:
+        - /url: /tools
+        - generic [ref=e37]:
+          - generic [ref=e38]: 🛠️
+          - generic [ref=e39]: "4"
+        - heading "Tools" [level=3] [ref=e40]
+        - paragraph [ref=e41]: Automation scripts, exploitation utilities, reconnaissance tools, and helper utilities.
+      - link "✍️ 5 Write-ups Real-world bug bounty reports and vulnerability case studies with detailed analysis." [ref=e42] [cursor=pointer]:
+        - /url: /write-ups
+        - generic [ref=e43]:
+          - generic [ref=e44]: ✍️
+          - generic [ref=e45]: "5"
+        - heading "Write-ups" [level=3] [ref=e46]
+        - paragraph [ref=e47]: Real-world bug bounty reports and vulnerability case studies with detailed analysis.
+      - link "🎓 13 Course Structured learning path from beginner to advanced bug bounty hunting." [ref=e48] [cursor=pointer]:
+        - /url: /course
+        - generic [ref=e49]:
+          - generic [ref=e50]: 🎓
+          - generic [ref=e51]: "13"
+        - heading "Course" [level=3] [ref=e52]
+        - paragraph [ref=e53]: Structured learning path from beginner to advanced bug bounty hunting.
+      - link "👤 3 Profiles Bug bounty platform profiles, guidelines, and submission tips." [ref=e54] [cursor=pointer]:
+        - /url: /profiles
+        - generic [ref=e55]:
+          - generic [ref=e56]: 👤
+          - generic [ref=e57]: "3"
+        - heading "Profiles" [level=3] [ref=e58]
+        - paragraph [ref=e59]: Bug bounty platform profiles, guidelines, and submission tips.
+    - paragraph [ref=e62]:
+      - text: ⚠️
+      - strong [ref=e63]: For authorized testing only.
+      - text: All techniques documented here must be used exclusively on systems you own or have explicit written permission to test. Unauthorized access is
+      - strong [ref=e64]: illegal
+      - text: .
+    - generic [ref=e66]:
+      - text: Content sourced from
+      - link "aw-junaid/bug-bounty" [ref=e67] [cursor=pointer]:
+        - /url: https://github.com/aw-junaid/bug-bounty
+      - text: on GitHub
+  - contentinfo [ref=e68]:
+    - generic [ref=e70]:
+      - generic [ref=e71]:
+        - generic [ref=e72]: 🛡️
+        - generic [ref=e73]: Bug Bounty Knowledge Base
+      - generic [ref=e74]:
+        - link "Source Repo ↗" [ref=e75] [cursor=pointer]:
+          - /url: https://github.com/aw-junaid/bug-bounty
+        - generic [ref=e76]: •
+        - generic [ref=e77]: For authorized testing only
+  - generic [ref=e80]:
+    - button "Menu" [ref=e81]:
+      - img [ref=e83]
+      - generic: Menu
+    - button "Inspect" [ref=e87]:
+      - img [ref=e89]
+      - generic: Inspect
+    - button "Audit" [ref=e91]:
+      - img [ref=e93]
+      - generic: Audit
+    - button "Settings" [ref=e96]:
+      - img [ref=e98]
+      - generic: Settings
