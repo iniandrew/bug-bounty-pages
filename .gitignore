@@ -5,3 +5,4 @@ src/content/articles/
 content-index.json
 .env
 .DS_Store
+.playwright-mcp
